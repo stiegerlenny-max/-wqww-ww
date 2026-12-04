@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "crystal_switch",
+  "version": "${version}",
+  "name": "Crystal Switch",
+  "description": "Automatically selects End Crystals while aiming at Obsidian.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["de.chakalaka.crystalswitch.CrystalSwitchClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
