@@ -1,0 +1,41 @@
+
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Projektordner finden
+        run: |
+          FILE=$(find . -name build.gradle -not -path '*/.gradle/*' | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "FEHLER: build.gradle nicht gefunden!"
+            find . -maxdepth 4 -type f
+            exit 1
+          fi
+          DIR=$(dirname "$FILE")
+          echo "DIR=$DIR" >> "$GITHUB_ENV"
+          echo "Projektordner: $DIR"
+
+      - name: Bauen
+        run: |
+          cd "$DIR"
+          chmod +x gradlew
+          ./gradlew build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crystal-switch
+          path: "**/build/libs/*.jar"
